@@ -27,6 +27,17 @@ function ExamInstructions() {
     };
   }, []);
 
+  // Attach camera stream after video element is rendered
+  useEffect(() => {
+    if (cameraReady && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+
+      videoRef.current.play().catch((error) => {
+        console.error("Video Playback Error:", error);
+      });
+    }
+  }, [cameraReady]);
+
   // Check camera permission and display live preview
   const handleCameraCheck = async () => {
     try {
@@ -37,11 +48,6 @@ function ExamInstructions() {
 
       // Store the camera stream
       streamRef.current = stream;
-
-      // Display live camera preview
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-      }
 
       // Update camera status
       setCameraStatus("Camera is working");

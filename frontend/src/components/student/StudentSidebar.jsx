@@ -1,16 +1,14 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink } from "react-router-dom";
 
 // Displays navigation links for different sections of the Student Dashboard.
 function StudentSidebar() {
   return (
- 
     <div className="list-group">
-
       {/* Opens the main Student Dashboard page. */}
       <NavLink
         to="/student/dashboard"
         className={({ isActive }) =>
-          `list-group-item list-group-item-action ${isActive ? 'active' : ''}`
+          `list-group-item list-group-item-action ${isActive ? "active" : ""}`
         }
       >
         Dashboard
@@ -20,17 +18,25 @@ function StudentSidebar() {
       <NavLink
         to="/student/exams"
         className={({ isActive }) =>
-          `list-group-item list-group-item-action ${isActive ? 'active' : ''}`
+          `list-group-item list-group-item-action ${isActive ? "active" : ""}`
         }
       >
         Available Exams
+      </NavLink>
+       {/* Shows upcoming exams */}
+      <NavLink to="/student/upcoming-exams" 
+      className={({ isActive }) =>
+          `list-group-item list-group-item-action ${isActive ? "active" : ""}`
+        }
+      >
+        Upcoming Exams
       </NavLink>
 
       {/* Shows exams previously attempted by the student. */}
       <NavLink
         to="/student/history"
         className={({ isActive }) =>
-          `list-group-item list-group-item-action ${isActive ? 'active' : ''}`
+          `list-group-item list-group-item-action ${isActive ? "active" : ""}`
         }
       >
         Exam History
@@ -40,7 +46,7 @@ function StudentSidebar() {
       <NavLink
         to="/student/results"
         className={({ isActive }) =>
-          `list-group-item list-group-item-action ${isActive ? 'active' : ''}`
+          `list-group-item list-group-item-action ${isActive ? "active" : ""}`
         }
       >
         Results
@@ -50,14 +56,13 @@ function StudentSidebar() {
       <NavLink
         to="/student/profile"
         className={({ isActive }) =>
-          `list-group-item list-group-item-action ${isActive ? 'active' : ''}`
+          `list-group-item list-group-item-action ${isActive ? "active" : ""}`
         }
       >
         My Profile
       </NavLink>
-
     </div>
-  )
+  );
 }
 
-export default StudentSidebar
+export default StudentSidebar;
